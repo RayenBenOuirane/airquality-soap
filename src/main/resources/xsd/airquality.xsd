@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://cityservices.com/airquality"
+           xmlns:tns="http://cityservices.com/airquality"
+           elementFormDefault="qualified">
+
+    <!-- Type complexe pour les polluants -->
+    <xs:complexType name="PollutantsType">
+        <xs:sequence>
+            <xs:element name="pm25" type="xs:double">
+                <xs:annotation>
+                    <xs:documentation>Particules fines 2.5µm (µg/m³)</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="pm10" type="xs:double">
+                <xs:annotation>
+                    <xs:documentation>Particules fines 10µm (µg/m³)</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="no2" type="xs:double">
+                <xs:annotation>
+                    <xs:documentation>Dioxyde d'azote NO₂ (µg/m³)</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="co2" type="xs:double">
+                <xs:annotation>
+                    <xs:documentation>Dioxyde de carbone CO₂ (ppm)</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="o3" type="xs:double">
+                <xs:annotation>
+                    <xs:documentation>Ozone O₃ (µg/m³)</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="so2" type="xs:double">
+                <xs:annotation>
+                    <xs:documentation>Dioxyde de soufre SO₂ (µg/m³)</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="mainPollutant" type="xs:string">
+                <xs:annotation>
+                    <xs:documentation>Polluant principal (le plus élevé)</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="pollutionLevel" type="xs:string">
+                <xs:annotation>
+                    <xs:documentation>Niveau de pollution basé sur les polluants</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Élément : GetAirQualityRequest -->
+    <xs:element name="GetAirQualityRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="zone" type="xs:string"/>
+                <xs:element name="district" type="xs:string" minOccurs="0"/>
+                <xs:element name="includePollutants" type="xs:boolean" default="true" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Inclure les détails des polluants</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Élément : GetAirQualityResponse -->
+    <xs:element name="GetAirQualityResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="zone" type="xs:string"/>
+                <xs:element name="district" type="xs:string"/>
+                <xs:element name="aqi" type="xs:int"/>
+                <xs:element name="aqiCategory" type="xs:string"/>
+
+                <!-- Section des polluants -->
+                <xs:element name="pollutants" type="tns:PollutantsType"/>
+
+                <!-- Statistiques des polluants -->
+                <xs:element name="pollutionStatistics" minOccurs="0">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="highestPollutant" type="xs:string"/>
+                            <xs:element name="highestValue" type="xs:double"/>
+                            <xs:element name="safeLimit" type="xs:double"/>
+                            <xs:element name="exceedance" type="xs:double"/>
+                            <xs:element name="isAboveLimit" type="xs:boolean"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+
+                <xs:element name="measurementTime" type="xs:string"/>
+                <xs:element name="healthAdvice" type="xs:string"/>
+                <xs:element name="pollutionAdvice" type="xs:string" minOccurs="0"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- ... (le reste du schéma reste inchangé) ... -->
+
+</xs:schema>

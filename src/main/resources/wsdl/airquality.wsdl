@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+                  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+                  xmlns:tns="http://cityservices.com/airquality"
+                  xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                  targetNamespace="http://cityservices.com/airquality">
+
+    <!-- Types de données -->
+    <wsdl:types>
+        <xsd:schema targetNamespace="http://cityservices.com/airquality">
+
+            <!-- Requête : Obtenir la qualité de l'air -->
+            <xsd:element name="GetAirQualityRequest">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="zone" type="xsd:string"/>
+                        <xsd:element name="district" type="xsd:string" minOccurs="0"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <!-- Réponse : Données qualité air -->
+            <xsd:element name="GetAirQualityResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="zone" type="xsd:string"/>
+                        <xsd:element name="district" type="xsd:string"/>
+                        <xsd:element name="aqi" type="xsd:int"/>
+                        <xsd:element name="aqiCategory" type="xsd:string"/>
+                        <xsd:element name="pollutants">
+                            <xsd:complexType>
+                                <xsd:sequence>
+                                    <xsd:element name="pm25" type="xsd:double"/>
+                                    <xsd:element name="pm10" type="xsd:double"/>
+                                    <xsd:element name="no2" type="xsd:double"/>
+                                    <xsd:element name="co2" type="xsd:double"/>
+                                    <xsd:element name="o3" type="xsd:double"/>
+                                    <xsd:element name="so2" type="xsd:double"/>
+                                </xsd:sequence>
+                            </xsd:complexType>
+                        </xsd:element>
+                        <xsd:element name="measurementTime" type="xsd:string"/>
+                        <xsd:element name="healthAdvice" type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <!-- Requête : Comparer deux zones -->
+            <xsd:element name="CompareAirQualityRequest">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="zone1" type="xsd:string"/>
+                        <xsd:element name="zone2" type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <!-- Réponse : Comparaison -->
+            <xsd:element name="CompareAirQualityResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="comparisonResult">
+                            <xsd:complexType>
+                                <xsd:sequence>
+                                    <xsd:element name="zone1Data" type="tns:AirQualitySummary"/>
+                                    <xsd:element name="zone2Data" type="tns:AirQualitySummary"/>
+                                    <xsd:element name="betterZone" type="xsd:string"/>
+                                    <xsd:element name="difference" type="xsd:int"/>
+                                </xsd:sequence>
+                            </xsd:complexType>
+                        </xsd:element>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <!-- Type : Résumé qualité air -->
+            <xsd:complexType name="AirQualitySummary">
+                <xsd:sequence>
+                    <xsd:element name="zone" type="xsd:string"/>
+                    <xsd:element name="aqi" type="xsd:int"/>
+                    <xsd:element name="category" type="xsd:string"/>
+                    <xsd:element name="mainPollutant" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <!-- Requête : Obtenir historique -->
+            <xsd:element name="GetAirQualityHistoryRequest">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="zone" type="xsd:string"/>
+                        <xsd:element name="days" type="xsd:int"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <!-- Réponse : Historique -->
+            <xsd:element name="GetAirQualityHistoryResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="zone" type="xsd:string"/>
+                        <xsd:element name="history" type="tns:AirQualityRecord"
+                                     maxOccurs="unbounded"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <!-- Type : Enregistrement historique -->
+            <xsd:complexType name="AirQualityRecord">
+                <xsd:sequence>
+                    <xsd:element name="date" type="xsd:string"/>
+                    <xsd:element name="aqi" type="xsd:int"/>
+                    <xsd:element name="mainPollutant" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+        </xsd:schema>
+    </wsdl:types>
+
+    <!-- Messages -->
+    <wsdl:message name="GetAirQualityInput">
+        <wsdl:part element="tns:GetAirQualityRequest" name="parameters"/>
+    </wsdl:message>
+
+    <wsdl:message name="GetAirQualityOutput">
+        <wsdl:part element="tns:GetAirQualityResponse" name="parameters"/>
+    </wsdl:message>
+
+    <wsdl:message name="CompareAirQualityInput">
+        <wsdl:part element="tns:CompareAirQualityRequest" name="parameters"/>
+    </wsdl:message>
+
+    <wsdl:message name="CompareAirQualityOutput">
+        <wsdl:part element="tns:CompareAirQualityResponse" name="parameters"/>
+    </wsdl:message>
+
+    <wsdl:message name="GetAirQualityHistoryInput">
+        <wsdl:part element="tns:GetAirQualityHistoryRequest" name="parameters"/>
+    </wsdl:message>
+
+    <wsdl:message name="GetAirQualityHistoryOutput">
+        <wsdl:part element="tns:GetAirQualityHistoryResponse" name="parameters"/>
+    </wsdl:message>
+
+    <!-- PortType (Interface) -->
+    <wsdl:portType name="AirQualityPort">
+        <wsdl:operation name="GetAirQuality">
+            <wsdl:input message="tns:GetAirQualityInput"/>
+            <wsdl:output message="tns:GetAirQualityOutput"/>
+        </wsdl:operation>
+
+        <wsdl:operation name="CompareAirQuality">
+            <wsdl:input message="tns:CompareAirQualityInput"/>
+            <wsdl:output message="tns:CompareAirQualityOutput"/>
+        </wsdl:operation>
+
+        <wsdl:operation name="GetAirQualityHistory">
+            <wsdl:input message="tns:GetAirQualityHistoryInput"/>
+            <wsdl:output message="tns:GetAirQualityHistoryOutput"/>
+        </wsdl:operation>
+    </wsdl:portType>
+
+    <!-- Binding (Format SOAP) -->
+    <wsdl:binding name="AirQualityBinding" type="tns:AirQualityPort">
+        <soap:binding style="document"
+                      transport="http://schemas.xmlsoap.org/soap/http"/>
+
+        <wsdl:operation name="GetAirQuality">
+            <soap:operation soapAction="http://cityservices.com/GetAirQuality"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+
+        <wsdl:operation name="CompareAirQuality">
+            <soap:operation soapAction="http://cityservices.com/CompareAirQuality"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+
+        <wsdl:operation name="GetAirQualityHistory">
+            <soap:operation soapAction="http://cityservices.com/GetAirQualityHistory"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+    </wsdl:binding>
+
+    <!-- Service -->
+    <wsdl:service name="AirQualityService">
+        <wsdl:port name="AirQualityPort" binding="tns:AirQualityBinding">
+            <soap:address location="http://localhost:8082/ws"/>
+        </wsdl:port>
+    </wsdl:service>
+
+</wsdl:definitions>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<bindings version="3.0" xmlns="https://jakarta.ee/xml/ns/jaxb">
+  <!--
+
+Ce fichier a été généré par Eclipse Implementation of JAXB, v3.0.0 
+Voir https://eclipse-ee4j.github.io/jaxb-ri 
+Toute modification apportée à ce fichier sera perdue lors de la recompilation du schéma source. 
+Généré le : 2025.12.06 à 02:38:26 PM WAT 
+
+  -->
+  <bindings scd="x-schema::tns" xmlns:tns="http://cityservices.com/airquality">
+    <schemaBindings map="false">
+      <package name="com.city.services.airquality.ws"/>
+    </schemaBindings>
+    <bindings scd="tns:GetAirQualityRequest">
+      <class ref="com.city.services.airquality.ws.GetAirQualityRequest"/>
+    </bindings>
+    <bindings scd="tns:GetAirQualityResponse">
+      <class ref="com.city.services.airquality.ws.GetAirQualityResponse"/>
+    </bindings>
+    <bindings scd="tns:CompareAirQualityRequest">
+      <class ref="com.city.services.airquality.ws.CompareAirQualityRequest"/>
+    </bindings>
+    <bindings scd="tns:CompareAirQualityResponse">
+      <class ref="com.city.services.airquality.ws.CompareAirQualityResponse"/>
+    </bindings>
+  </bindings>
+</bindings>
+
